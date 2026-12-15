@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.cobalttech'
+version = '1.0.0-SNAPSHOT'
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Hibernate Core (Jakarta)
+    // Exclude vulnerable jaxb-runtime (which brings in vulnerable jaxb-core)
+    implementation('org.hibernate:hibernate-core-jakarta:5.6.15.Final') {
+        exclude group: 'org.glassfish.jaxb', module: 'jaxb-runtime'
+    }
+
+    // Fixed: CVE-2026-12603 (Uncontrolled Recursion)
+    // Upgraded from 3.0.0 to 4.0.10
+    // Note: jaxb-runtime:4.0.10 transitively brings in jaxb-core:4.0.10
+    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.10'
+
+    // Jakarta XML Bind API (required by jaxb 4.x)
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.2'
+
+    // Jakarta Activation API (required by jaxb 4.x)
+    implementation 'jakarta.activation:jakarta.activation-api:2.1.3'
+}
+
+application {
+    mainClass = 'com.cobalttech.sessionreaper.SessionReaperApplication'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
