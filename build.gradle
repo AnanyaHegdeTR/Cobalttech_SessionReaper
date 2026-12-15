@@ -21,11 +21,11 @@ dependencies {
     }
 
     // Fixed jaxb-runtime (depends on jaxb-core)
-    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.8'
+    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.10'
 
     // Explicitly pinned fixed version - CVE-2026-12603 fix
-    // Upgraded from 3.0.0 to 4.0.8 to resolve Uncontrolled Recursion vulnerability
-    implementation 'org.glassfish.jaxb:jaxb-core:4.0.8'
+    // Upgraded from 3.0.0 to 4.0.10 to resolve Uncontrolled Recursion vulnerability
+    implementation 'org.glassfish.jaxb:jaxb-core:4.0.10'
 
     // Jakarta XML Bind API (required by jaxb 4.x)
     implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.2'
